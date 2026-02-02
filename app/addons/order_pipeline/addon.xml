@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<addon scheme="3.0" edition_type="ROOT,ULT:VENDOR">
+    <id>order_pipeline</id>
+    <version>1.0.0</version>
+    <priority>1200</priority>
+    <status>active</status>
+    <name>Order Pipeline</name>
+    <description>Manages the complete order lifecycle through a state-machine pipeline for POD fulfillment.</description>
+
+    <compatibility>
+        <core_version>
+            <min>4.19.1</min>
+        </core_version>
+    </compatibility>
+
+    <dependencies>platform_core</dependencies>
+
+    <queries>
+        <item for="install" file="install.sql"/>
+    </queries>
+
+    <uninstall>
+        <item>DROP TABLE IF EXISTS `?:pod_fulfillment_items`;</item>
+        <item>DROP TABLE IF EXISTS `?:pod_fulfillment_orders`;</item>
+        <item>DROP TABLE IF EXISTS `?:pod_pipeline_state_log`;</item>
+        <item>DROP TABLE IF EXISTS `?:pod_order_snapshots`;</item>
+        <item>DROP TABLE IF EXISTS `?:pod_order_pipeline`;</item>
+    </uninstall>
+</addon>

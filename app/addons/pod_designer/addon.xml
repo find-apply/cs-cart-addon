@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>pod_designer</id>
+    <version>1.0.0</version>
+    <priority>1400</priority>
+    <position>0</position>
+    <status>disabled</status>
+    <default_language>en</default_language>
+    <name>POD Designer</name>
+    <description>Phase-2: Designer assets, creative mappings, business participants, settlement rules</description>
+    <compatibility>
+        <core_version>
+            <min>4.15.0</min>
+        </core_version>
+    </compatibility>
+    <dependencies>platform_core</dependencies>
+    <queries>
+        <item for="install" type="file">install.sql</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_design_assets</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_creative_mappings</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_creative_outputs</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_business_participants</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_settlement_rules</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_ledger_entries</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_designs</item>
+    </queries>
+</addon>

@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>marketplace_gateway</id>
+    <version>1.0.0</version>
+    <priority>1100</priority>
+    <position>0</position>
+    <status>active</status>
+    <default_language>en</default_language>
+    <name>Marketplace Gateway</name>
+    <description>Receives and processes incoming webhooks from external marketplaces (Shopify, TikTok, etc.) with HMAC validation and idempotency.</description>
+
+    <compatibility>
+        <core_version>
+            <min>4.19.1</min>
+        </core_version>
+    </compatibility>
+
+    <auto_install>MULTIVENDOR</auto_install>
+    <dependencies>platform_core</dependencies>
+
+    <settings>
+        <sections>
+            <section id="general">
+                <items>
+                    <item id="hmac_secret_shopify">
+                        <type>password</type>
+                        <default_value></default_value>
+                    </item>
+                    <item id="hmac_secret_tiktok">
+                        <type>password</type>
+                        <default_value></default_value>
+                    </item>
+                    <item id="idempotency_ttl">
+                        <type>input</type>
+                        <default_value>86400</default_value>
+                    </item>
+                </items>
+            </section>
+        </sections>
+    </settings>
+
+    <queries>
+        <item for="install" file="install.sql"/>
+    </queries>
+
+    <uninstall>
+        <item>DROP TABLE IF EXISTS `?:pod_webhook_logs`;</item>
+        <item>DROP TABLE IF EXISTS `?:pod_idempotency_cache`;</item>
+    </uninstall>
+</addon>

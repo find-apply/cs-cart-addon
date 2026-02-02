@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<addon scheme="3.0" edition_type="ROOT,ULT:VENDOR">
+    <id>listing_assistant</id>
+    <version>1.0.0</version>
+    <priority>1900</priority>
+    <status>active</status>
+    <name>Listing Assistant</name>
+    <description>AI-powered listing content generator for multi-channel selling. Generates titles, descriptions, tags, and compliance checks for Shopify, Etsy, WooCommerce and more.</description>
+    <authors>
+        <author>POD Platform</author>
+    </authors>
+    <dependencies>platform_core,vendor_capability</dependencies>
+    <settings layout="separate" edition_type="ROOT,ULT:VENDOR">
+        <sections>
+            <section id="general">
+                <items>
+                    <item id="llm_provider">
+                        <type>selectbox</type>
+                        <default_value>openai</default_value>
+                        <variants>
+                            <item id="openai">
+                                <name>OpenAI</name>
+                            </item>
+                            <item id="claude">
+                                <name>Claude</name>
+                            </item>
+                        </variants>
+                    </item>
+                    <item id="llm_api_key">
+                        <type>password</type>
+                        <default_value></default_value>
+                    </item>
+                    <item id="llm_model">
+                        <type>input</type>
+                        <default_value>gpt-4o</default_value>
+                    </item>
+                    <item id="max_generation_per_draft">
+                        <type>input</type>
+                        <default_value>5</default_value>
+                    </item>
+                    <item id="default_locale">
+                        <type>input</type>
+                        <default_value>en</default_value>
+                    </item>
+                    <item id="enable_compliance_check">
+                        <type>checkbox</type>
+                        <default_value>Y</default_value>
+                    </item>
+                </items>
+            </section>
+        </sections>
+    </settings>
+    <queries>
+        <item for="install" type="file">install.sql</item>
+        <item for="uninstall">DROP TABLE IF EXISTS `?:pod_listing_drafts`;</item>
+        <item for="uninstall">DROP TABLE IF EXISTS `?:pod_listing_assets`;</item>
+    </queries>
+</addon>

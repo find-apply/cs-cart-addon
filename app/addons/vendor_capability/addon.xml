@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>vendor_capability</id>
+    <version>1.0.0</version>
+    <priority>500</priority>
+    <position>0</position>
+    <status>active</status>
+    <default_language>en</default_language>
+    <name>Vendor Capability</name>
+    <description>Separates merchant and factory system identities with capability flags, P/V-SKU model, and dual-actor orders</description>
+    <compatibility>
+        <core_version>
+            <min>4.15.0</min>
+        </core_version>
+    </compatibility>
+    <auto_install>MULTIVENDOR</auto_install>
+    <settings>
+        <sections>
+            <section id="general">
+                <items>
+                    <item id="enable_capability_gates">
+                        <type>checkbox</type>
+                        <default_value>Y</default_value>
+                    </item>
+                    <item id="enable_pv_sku">
+                        <type>checkbox</type>
+                        <default_value>N</default_value>
+                    </item>
+                    <item id="enable_order_dual_actor">
+                        <type>checkbox</type>
+                        <default_value>N</default_value>
+                    </item>
+                </items>
+            </section>
+        </sections>
+    </settings>
+    <queries>
+        <item for="install" type="file">install.sql</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vendor_capability</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_product_ext</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_order_ext</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_manufacturing_orders</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_backfill_checkpoint</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_backfill_errors</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_order_item_ext</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_store_connection</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_external_order</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_external_sku</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_platform_order</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_platform_order_line</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_merchant_order</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_factory_job</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_merchant_sku</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_sku_mapping</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_finance_snapshot</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_external_event_log</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_import_lock</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_import_dlq</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_store_sync_cursor</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:vc_sync_run_log</item>
+    </queries>
+    <functions>
+        <item for="install">fn_vendor_capability_install</item>
+        <item for="uninstall">fn_vendor_capability_uninstall</item>
+    </functions>
+</addon>

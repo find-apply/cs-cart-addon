@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>pod_rendering</id>
+    <version>1.0.0</version>
+    <priority>1500</priority>
+    <position>0</position>
+    <status>disabled</status>
+    <default_language>en</default_language>
+    <name>POD Rendering</name>
+    <description>Phase-2: Render job management for print-ready file generation</description>
+    <compatibility>
+        <core_version>
+            <min>4.15.0</min>
+        </core_version>
+    </compatibility>
+    <dependencies>platform_core,order_pipeline</dependencies>
+    <queries>
+        <item for="install" type="file">install.sql</item>
+        <item for="uninstall">DROP TABLE IF EXISTS ?:pod_render_jobs</item>
+    </queries>
+</addon>

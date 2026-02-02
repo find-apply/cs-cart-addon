@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<addon scheme="3.0" edition_type="ROOT,ULT:VENDOR">
+    <id>exception_risk</id>
+    <version>1.0.0</version>
+    <priority>1800</priority>
+    <status>active</status>
+    <auto_install>MULTIVENDOR</auto_install>
+    <name>Exception &amp; Risk</name>
+    <description>Tracks production exceptions, classifies failure types, allocates costs to risk pools, and provides resolution workflows for the POD platform.</description>
+
+    <compatibility>
+        <core_version>
+            <min>4.19.1</min>
+        </core_version>
+    </compatibility>
+
+    <dependencies>platform_core,order_pipeline,distributor_wallet</dependencies>
+
+    <queries>
+        <item for="install" file="install.sql"/>
+    </queries>
+
+    <uninstall>
+        <item>DROP TABLE IF EXISTS `?:pod_exception_costs`;</item>
+    </uninstall>
+</addon>

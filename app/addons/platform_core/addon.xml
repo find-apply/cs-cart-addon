@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<addon scheme="3.0">
+    <id>platform_core</id>
+    <version>1.0.0</version>
+    <priority>1000</priority>
+    <position>0</position>
+    <status>active</status>
+    <default_language>en</default_language>
+    <name>POD Platform Core</name>
+    <description>Hook dispatcher, configuration, and POD Platform menu group</description>
+    <compatibility>
+        <core_version>
+            <min>4.15.0</min>
+        </core_version>
+    </compatibility>
+    <auto_install>MULTIVENDOR</auto_install>
+    <dependencies>vendor_capability</dependencies>
+    <settings>
+        <sections>
+            <section id="general">
+                <items>
+                    <item id="pod_mode">
+                        <type>selectbox</type>
+                        <default_value>phase1</default_value>
+                        <variants>
+                            <item id="phase1" />
+                            <item id="phase2" />
+                        </variants>
+                    </item>
+                    <item id="debug_logging">
+                        <type>checkbox</type>
+                        <default_value>N</default_value>
+                    </item>
+                </items>
+            </section>
+        </sections>
+    </settings>
+</addon>

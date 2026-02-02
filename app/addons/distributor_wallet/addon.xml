@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<addon scheme="3.0" edition_type="ROOT,ULT:VENDOR">
+    <id>distributor_wallet</id>
+    <version>1.0.0</version>
+    <priority>1300</priority>
+    <status>active</status>
+    <auto_install>MULTIVENDOR</auto_install>
+    <name>Distributor Wallet</name>
+    <description>Manages distributor wallet balances, deductions, refunds, and transaction history for the POD platform.</description>
+    <compatibility>
+        <core_version>
+            <min>4.19.1</min>
+        </core_version>
+    </compatibility>
+    <dependencies>platform_core</dependencies>
+    <queries>
+        <item for="install">install.sql</item>
+    </queries>
+    <uninstall>
+        <query>DROP TABLE IF EXISTS ?:pod_distributor_wallets;</query>
+        <query>DROP TABLE IF EXISTS ?:pod_wallet_transactions;</query>
+    </uninstall>
+</addon>

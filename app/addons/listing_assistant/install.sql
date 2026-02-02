@@ -1,0 +1,41 @@
+CREATE TABLE IF NOT EXISTS `?:pod_listing_drafts` (
+    `listing_draft_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `merchant_id` INT UNSIGNED NOT NULL DEFAULT 0,
+    `sellable_product_id` INT UNSIGNED NOT NULL DEFAULT 0,
+    `channel` VARCHAR(32) NOT NULL DEFAULT '',
+    `locale` VARCHAR(8) NOT NULL DEFAULT 'en',
+    `title_candidates` JSON,
+    `selected_title` VARCHAR(512) NOT NULL DEFAULT '',
+    `description` LONGTEXT,
+    `tags` JSON,
+    `options_variants` JSON,
+    `image_assets` JSON,
+    `image_sequence` JSON,
+    `compliance_report` JSON,
+    `seo_keywords` JSON,
+    `bullet_points` JSON,
+    `status` VARCHAR(32) NOT NULL DEFAULT 'draft',
+    `ai_model_used` VARCHAR(64) NOT NULL DEFAULT '',
+    `generation_count` INT UNSIGNED NOT NULL DEFAULT 0,
+    `exported_at` INT UNSIGNED DEFAULT NULL,
+    `created_at` INT UNSIGNED NOT NULL DEFAULT 0,
+    `updated_at` INT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`listing_draft_id`),
+    KEY `idx_merchant` (`merchant_id`),
+    KEY `idx_product` (`sellable_product_id`),
+    KEY `idx_channel` (`channel`),
+    KEY `idx_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `?:pod_listing_assets` (
+    `asset_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `listing_draft_id` INT UNSIGNED NOT NULL DEFAULT 0,
+    `asset_type` VARCHAR(32) NOT NULL DEFAULT '',
+    `file_url` VARCHAR(512) NOT NULL DEFAULT '',
+    `position` INT UNSIGNED NOT NULL DEFAULT 0,
+    `metadata_json` JSON,
+    `created_at` INT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`asset_id`),
+    KEY `idx_draft` (`listing_draft_id`),
+    KEY `idx_type` (`asset_type`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
